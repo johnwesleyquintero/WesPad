@@ -2,148 +2,138 @@
 
 > "If Notepad learned new tricks, forgot its roots, and started charging rent. WesPad keeps the tricks and fires the landlord."
 
-**WesPad** is a sovereign, local-first, AI-optional writing pad. It is designed to be the ultimate distraction-free writing environment that lives entirely in your browser.
+**WesPad is a lightweight, browser-based Markdown editor.** It keeps the writing workflow simple: write in plain text, preview the rendered document, and keep your files portable.
 
-No subscriptions. No forced logins. No telemetry.
+It is built around a few practical ideas:
+
+- **Markdown first.** Your writing stays plain text and remains usable outside WesPad.
+- **Local by default.** Drafts and preferences are stored in your browser. Open, save, and export files when you want to keep a copy outside the browser.
+- **No account required.** WesPad does not need a hosted account or subscription to use its core editor.
+- **AI is optional.** The editor works without an API key. AI tools are an extra feature, not the center of the writing workflow.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Status](https://img.shields.io/badge/status-alpha-orange.svg)
 
-<img width="700" alt="image" src="https://github.com/user-attachments/assets/59a85d2e-8abd-44e2-802d-ab41e844b53f" />
+<img width="700" alt="WesPad editor preview" src="https://github.com/user-attachments/assets/59a85d2e-8abd-44e2-802d-ab41e844b53f" />
 
-## 🎯 Vision
+## What it does
 
-Modern writing apps have become bloated SaaS platforms demanding monthly tithes for basic functionality. WesPad returns to first principles:
+### Write and organize
 
-- **Local-first:** Your data lives in your browser's storage. It does not leave your machine unless you export it.
-- **Markdown Native:** First-class support for Markdown editing and previewing.
-- **Pluggable AI:** AI is a tool, not a subscription. Bring your own Google Gemini API key.
-- **Instant Load:** Opens faster than you can think of what to write.
+- **Tabbed documents** — work with multiple documents in one session.
+- **Automatic browser saving** — tabs and drafts are saved to browser local storage.
+- **Undo and redo** — recover recent edits.
+- **Find and replace** — search within the active document.
+- **Zen Mode** — hide the surrounding interface for focused writing.
+- **Status information** — see cursor position, word count, character count, and estimated reading time.
 
-## ✨ Features
+### Work with Markdown
 
-- **Session Persistence:** Auto-saves to local storage. Never lose a draft on refresh.
-- **Tabbed Interface:** Manage multiple documents simultaneously.
-- **Split View:** Edit Markdown on the left, see the rendered preview on the right.
-- **Native File Access:** Save and open files directly from your local disk using the File System Access API.
-- **Command Palette:** Quick access to all features via `Ctrl + Shift + P`.
-- **Find & Replace:** Full find and replace functionality within your documents.
-- **Zen Mode:** Distraction-free writing environment with `Alt + Z`.
-- **AI Assistant (Optional):**
-  - **Conversational AI:** Chat with your documents.
-  - **Rewrite & Refine:** Polish selected text with multiple tones (Professional, Casual, Creative, Academic, Concise).
-  - **Summarize & Generate:** Condense notes or create content from scratch.
-  - _Powered by Google Gemini Flash 1.5/2.0_
-- **Quality of Life:**
-  - Export to `.md` or `.txt`.
-  - **Print / Save as PDF:** Print the active rendered Markdown document with clean page styling using the browser's native print dialog.
-  - Drag & Drop file support.
-  - Customizable font family (Mono, Sans, Serif).
-  - Adjustable font size and theme (Dark/Light/System).
-  - Toggleable Word Wrap.
-- **PWA / Offline Capable:**
-  - Installable on Desktop and Mobile.
-  - Works fully offline.
-  - **OS Integration:** Register as a file handler to open `.md` and `.txt` files directly from your operating system.
+- **Live preview** — switch between editor, preview, and split view.
+- **GitHub Flavored Markdown** — tables, task lists, strikethrough, and other GFM syntax.
+- **Code blocks** — syntax highlighting for supported languages.
+- **Document formatting** — headings, lists, links, quotes, images, and standard Markdown emphasis.
 
-## 🛠️ Tech Stack
+### Keep files portable
 
-- **Framework:** React 18 + TypeScript
-- **Styling:** Tailwind CSS (Modern, utility-first styling)
-- **AI:** Google GenAI SDK (`@google/genai`)
-- **Icons:** Lucide React
-- **Markdown:** React Markdown + Remark GFM
-- **Code Highlighting:** React Syntax Highlighter (Prism)
+- Open and save local files using the browser's File System Access API where supported.
+- Use the browser file picker and download fallback when native file access is unavailable.
+- Export the active document as a file.
+- Drag and drop supported files into the editor.
+- **Print / Save as PDF** — print the rendered Markdown document through the browser's native print dialog, with clean page styling and multi-page output.
 
-## 🚀 Getting Started
+### Use it your way
 
-### Prerequisites
+- Light and dark themes.
+- Mono, sans-serif, and serif editor fonts.
+- Adjustable font size and word wrap.
+- Desktop and mobile layouts.
+- Installable as a Progressive Web App (PWA) in supported browsers.
 
-- A modern web browser.
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- (Optional) A Google Gemini API Key for AI features.
+## Your files and privacy
 
-### Installation / Running
+WesPad is a browser app, not a cloud document service.
 
-1.  **Clone the repo:**
+- Drafts, open tabs, and preferences are stored in the browser's local storage.
+- Local browser storage is convenient, but it is **not a backup**. Browser data can be cleared or lost. Save or export important documents as Markdown files.
+- When available, the File System Access API lets you open and save files directly. Browser support varies; WesPad provides file-picker or download fallbacks.
+- The optional AI feature requires your own Google Gemini API key. The key is stored in browser local storage and sent from your browser to Google's API when you use AI tools. It is not sent to a WesPad application server.
+- AI features require an internet connection. Offline availability of the app itself depends on the browser having cached the required app resources during an earlier visit.
 
-    ```bash
-    git clone https://github.com/johnwesleyquintero/wespad.git
-    cd wespad
-    ```
+**Recommended workflow:** keep the Markdown file as the editable source. Create a PDF when you need a convenient copy for reading, sharing, or archiving.
 
-2.  **Install dependencies:**
+## Optional AI tools
 
-    ```bash
-    npm install
-    ```
+The editor does not require AI. If you choose to use it, WesPad can provide document chat, rewriting, refinement, summarization, and text generation through Google Gemini.
 
-3.  **Run in Development Mode:**
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/).
+2. Open WesPad Settings and enter the key.
+3. Open the AI tools from the sparkle button or command palette.
 
-    ```bash
-    npm run dev
-    ```
+Treat the API key like a password. It is stored in this browser's local storage; anyone with access to the same browser profile may be able to access it.
 
-4.  **Open in Browser:**
-    Navigate to the URL shown in your terminal (usually `http://localhost:5173`).
+## Keyboard shortcuts
 
-5.  **Build for Production:**
+| Shortcut | Action |
+| --- | --- |
+| Ctrl + N | New document |
+| Ctrl + O | Open file |
+| Ctrl + S | Save / Save As |
+| Ctrl + Shift + P | Open command palette |
+| Ctrl + F | Find and replace |
+| Ctrl + K | Open AI tools |
+| Ctrl + Z | Undo |
+| Ctrl + Y or Ctrl + Shift + Z | Redo |
+| Alt + Z | Toggle Zen Mode |
+| Esc | Exit Zen Mode |
 
-    ```bash
-    npm run build
-    ```
+Shortcuts may differ on macOS, where the browser or operating system may use the Command key.
 
-    The production-ready files will be in the `dist/` directory.
+## Run locally
 
-6.  **Install App:**
-    Click the "Install" icon in your browser address bar to install WesPad as a standalone PWA application.
+### Requirements
 
-## 🤖 Configuring AI
+- Node.js 18 or later
+- npm
+- A modern browser
 
-WesPad uses a **Bring Your Own Key (BYOK)** model. You are in control.
+### Setup
 
-1.  **Get a Key:** Obtain a free API key from [Google AI Studio](https://aistudio.google.com/).
-2.  **Enter in WesPad:**
-    - Click the **Settings (⚙️)** icon in the top right of the tab bar.
-    - Paste your key into the input field.
-    - Click **Save**.
-3.  **Start Creating:** Use `Ctrl + K` or the sparkle icon to access AI tools.
+~~~bash
+git clone https://github.com/johnwesleyquintero/WesPad.git
+cd WesPad
+npm install
+npm run dev
+~~~
 
-_Security Note: Your API key is stored locally in your browser's `localStorage`. It is sent directly from your browser to Google's servers for inference. It is never sent to any WesPad backend (because there isn't one)._
+Open the local URL printed by Vite (usually http://localhost:5173).
 
-## ⌨️ Keyboard Shortcuts
+### Production build
 
-| Shortcut           | Action                  |
-| ------------------ | ----------------------- |
-| `Ctrl + N`         | New Document            |
-| `Ctrl + O`         | Open File               |
-| `Ctrl + S`         | Save As                 |
-| `Ctrl + Shift + P` | Command Palette         |
-| `Ctrl + F`         | Find & Replace          |
-| `Ctrl + K`         | AI Assistant            |
-| `Alt + Z`          | Zen Mode                |
-| `Ctrl + Z`         | Undo                    |
-| `Ctrl + Y`         | Redo                    |
-| `Tab`              | Indent (2 spaces)       |
-| `Esc`              | Close Modals / Exit Zen |
+~~~bash
+npm run build
+npm run preview
+~~~
 
-## 🗺️ Roadmap
+The production build is written to dist/.
 
-- [x] Phase 0: Foundation (React + TS + Tailwind)
-- [x] Phase 1: Core Editor (Tabs, Persistence)
-- [x] Phase 2: Session Intelligence
-- [x] Phase 3: Markdown Mode (Edit/Preview/Split)
-- [x] Phase 5: AI Integration (Rewrite, Summarize, Generate)
-- [x] Phase 6: Quality of Life (Export, Fonts, Word Wrap)
-- [x] Phase 7: Offline PWA Support
+## Built with
 
-## 🤝 Contributing
+- React 18 and TypeScript
+- Vite
+- Tailwind CSS
+- React Markdown and Remark GFM
+- React Syntax Highlighter
+- Lucide React
+- Google GenAI SDK (optional AI tools)
 
-1.  Fork the repository.
-2.  Create a feature branch.
-3.  Commit your changes.
-4.  Open a Pull Request.
+## Contributing
 
-## 📄 License
+1. Fork the repository.
+2. Create a feature branch.
+3. Make a focused change.
+4. Run the production build and check the affected workflow.
+5. Open a pull request with a clear description.
+
+## License
 
 MIT. Own your code, own your text.
