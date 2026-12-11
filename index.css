@@ -161,6 +161,24 @@ textarea:focus {
     widows: 3;
   }
 
+
+  /* Preserve inline Markdown emphasis in printed output. */
+  #print-document strong,
+  #print-document b {
+    font-weight: 700 !important;
+    color: #111827 !important;
+  }
+
+  #print-document em,
+  #print-document i {
+    font-style: italic !important;
+  }
+
+  #print-document del,
+  #print-document s {
+    text-decoration: line-through !important;
+  }
+
   #print-document a {
     color: #1d4ed8 !important;
     text-decoration: underline;
