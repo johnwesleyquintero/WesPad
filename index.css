@@ -90,12 +90,28 @@ textarea:focus {
   html,
   body,
   #root {
+    display: block !important;
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
+    position: static !important;
     background: #ffffff !important;
     color: #111827 !important;
+  }
+
+  /* Remove nested app flex/scroll containers so the document can paginate. */
+  #root > div,
+  #root > div > div,
+  #root > div > div > div {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    flex: none !important;
   }
 
   body * {
@@ -108,8 +124,9 @@ textarea:focus {
   }
 
   #print-document {
-    position: fixed !important;
-    inset: 0 auto auto 0 !important;
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
     width: 100% !important;
     height: auto !important;
     max-width: none !important;
