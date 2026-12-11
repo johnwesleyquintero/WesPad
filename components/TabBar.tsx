@@ -11,6 +11,7 @@ import {
   Undo2,
   Redo2,
   MoreVertical,
+  Printer,
 } from "lucide-react";
 
 interface TabBarProps {
@@ -24,6 +25,7 @@ interface TabBarProps {
   onExport: () => void;
   onSave: () => void;
   onOpen: () => void;
+  onPrint: () => void;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: boolean;
@@ -41,6 +43,7 @@ export const TabBar: React.FC<TabBarProps> = ({
   onExport,
   onSave,
   onOpen,
+  onPrint,
   onUndo,
   onRedo,
   canUndo,
@@ -98,7 +101,7 @@ export const TabBar: React.FC<TabBarProps> = ({
           key={tab.id}
           onClick={() => onTabClick(tab.id)}
           className={`
-            group flex items-center h-full px-3 min-w-[120px] max-w-[200px] 
+            group flex items-center h-full px-3 min-w-[120px] max-w-[200px]
             border-r border-border cursor-pointer transition-colors duration-100
             ${
               activeTabId === tab.id
@@ -150,22 +153,19 @@ export const TabBar: React.FC<TabBarProps> = ({
         <Plus size={16} />
       </button>
 
-      {/* Spacer to fill rest of bar */}
       <div className="flex-1 bg-background h-full"></div>
 
       {/* Desktop Actions */}
       <div className="hidden lg:flex items-center h-full">
-        {/* Undo/Redo Group */}
         <div className="flex items-center border-l border-border h-full">
           <button
             onClick={onUndo}
             disabled={!canUndo}
-            className={`h-full px-3 flex items-center justify-center transition-colors
-              ${
-                canUndo
-                  ? "text-muted hover:text-text hover:bg-surface"
-                  : "text-muted/30 cursor-not-allowed"
-              }`}
+            className={`h-full px-3 flex items-center justify-center transition-colors ${
+              canUndo
+                ? "text-muted hover:text-text hover:bg-surface"
+                : "text-muted/30 cursor-not-allowed"
+            }`}
             title="Undo (Ctrl+Z)"
           >
             <Undo2 size={16} />
@@ -173,19 +173,17 @@ export const TabBar: React.FC<TabBarProps> = ({
           <button
             onClick={onRedo}
             disabled={!canRedo}
-            className={`h-full px-3 flex items-center justify-center transition-colors border-r border-border
-              ${
-                canRedo
-                  ? "text-muted hover:text-text hover:bg-surface"
-                  : "text-muted/30 cursor-not-allowed"
-              }`}
+            className={`h-full px-3 flex items-center justify-center transition-colors border-r border-border ${
+              canRedo
+                ? "text-muted hover:text-text hover:bg-surface"
+                : "text-muted/30 cursor-not-allowed"
+            }`}
             title="Redo (Ctrl+Shift+Z)"
           >
             <Redo2 size={16} />
           </button>
         </div>
 
-        {/* File Actions */}
         <button
           onClick={onOpen}
           className="h-full px-3 text-muted hover:text-text hover:bg-surface transition-colors flex items-center justify-center"
@@ -211,6 +209,15 @@ export const TabBar: React.FC<TabBarProps> = ({
         </button>
 
         <button
+          onClick={onPrint}
+          className="h-full px-3 text-muted hover:text-text hover:bg-surface transition-colors flex items-center justify-center border-l border-border"
+          title="Print / Save as PDF"
+          aria-label="Print or save document as PDF"
+        >
+          <Printer size={16} />
+        </button>
+
+        <button
           onClick={onOpenSettings}
           className="h-full px-3 text-muted hover:text-text hover:bg-surface transition-colors flex items-center justify-center border-l border-border"
           title="Settings"
@@ -227,6 +234,7 @@ export const TabBar: React.FC<TabBarProps> = ({
         <button
           onClick={() => setIsMoreMenuOpen(!isMoreMenuOpen)}
           className={`h-full px-3 flex items-center justify-center transition-colors hover:bg-surface ${isMoreMenuOpen ? "text-text bg-surface" : "text-muted"}`}
+          aria-label="More actions"
         >
           <MoreVertical size={18} />
         </button>
@@ -286,6 +294,16 @@ export const TabBar: React.FC<TabBarProps> = ({
               >
                 <Download size={16} />
                 <span>Export</span>
+              </button>
+              <button
+                onClick={() => {
+                  onPrint();
+                  setIsMoreMenuOpen(false);
+                }}
+                className="w-full px-4 py-2.5 text-left text-sm flex items-center space-x-3 hover:bg-background transition-colors"
+              >
+                <Printer size={16} />
+                <span>Print / Save as PDF</span>
               </button>
               <div className="border-t border-border my-1"></div>
               <button

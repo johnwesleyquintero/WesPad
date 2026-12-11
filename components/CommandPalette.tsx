@@ -12,6 +12,7 @@ import {
   Search,
   Command,
   Maximize2,
+  Printer,
 } from "lucide-react";
 import { ViewMode } from "../types";
 
@@ -23,6 +24,7 @@ interface CommandPaletteProps {
     onOpenFile: () => void;
     onSaveAs: () => void;
     onExport: () => void;
+    onPrint: () => void;
     onSettings: () => void;
     onAI: () => void;
     onFind: () => void;
@@ -83,6 +85,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       label: "Export to File",
       icon: <Download size={16} />,
       action: actions.onExport,
+    },
+    {
+      id: "print-pdf",
+      label: "Print / Save as PDF",
+      icon: <Printer size={16} />,
+      action: actions.onPrint,
     },
     {
       id: "find",

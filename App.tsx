@@ -102,6 +102,12 @@ const App: React.FC = () => {
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
 
+  const handlePrint = () => {
+    // Print the rendered document, not the editor or surrounding application UI.
+    handleChangeViewMode(ViewMode.PREVIEW);
+    window.setTimeout(() => window.print(), 250);
+  };
+
   const handleSaveApiKey = (key: string) => {
     saveApiKey(key);
     addToast("API Key Saved", "success");
@@ -268,6 +274,7 @@ const App: React.FC = () => {
             onExport={handleExport}
             onSave={() => handleSave(true)}
             onOpen={handleOpenFile}
+            onPrint={handlePrint}
             onUndo={undo}
             onRedo={redo}
             canUndo={canUndo}
@@ -295,6 +302,7 @@ const App: React.FC = () => {
             onOpenFile: handleOpenFile,
             onSaveAs: () => handleSave(true),
             onExport: handleExport,
+            onPrint: handlePrint,
             onSettings: () => setIsSettingsOpen(true),
             onAI: () => setIsAIPanelOpen(true),
             onFind: () => setIsFindOpen(true),

@@ -36,6 +36,7 @@ Modern writing apps have become bloated SaaS platforms demanding monthly tithes 
   - _Powered by Google Gemini Flash 1.5/2.0_
 - **Quality of Life:**
   - Export to `.md` or `.txt`.
+  - **Print / Save as PDF:** Print the active rendered Markdown document with clean page styling using the browser's native print dialog.
   - Drag & Drop file support.
   - Customizable font family (Mono, Sans, Serif).
   - Adjustable font size and theme (Dark/Light/System).
