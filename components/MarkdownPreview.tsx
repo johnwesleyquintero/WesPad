@@ -38,14 +38,14 @@ const CodeBlock = ({
   }
 
   return (
-    <div className="relative group my-4 rounded-lg overflow-hidden border border-border">
-      <div className="flex items-center justify-between bg-surface px-4 py-2 border-b border-border">
+    <div className="relative group my-4 rounded-lg overflow-hidden border border-border print:overflow-visible print:border-gray-300">
+      <div className="flex items-center justify-between bg-surface px-4 py-2 border-b border-border print:hidden">
         <span className="text-xs text-muted font-mono lowercase">
           {match[1]}
         </span>
         <button
           onClick={handleCopy}
-          className="text-muted hover:text-accent transition-colors"
+          className="text-muted hover:text-accent transition-colors print:hidden"
           title="Copy code"
         >
           {isCopied ? (
@@ -62,11 +62,14 @@ const CodeBlock = ({
         style={vscDarkPlus}
         customStyle={{
           background: "transparent",
+          color: "#1f2937",
           margin: 0,
-          padding: "1.5rem",
+          padding: "0.75rem",
           fontSize: "0.85em",
           border: "none",
           borderRadius: 0,
+          whiteSpace: "pre-wrap",
+          overflowWrap: "anywhere",
         }}
       >
         {codeString}
@@ -91,6 +94,7 @@ export const MarkdownPreview = memo(
 
       return (
         <div
+          id="print-document"
           ref={ref}
           onScroll={onScroll}
           className={`w-full h-full bg-surface overflow-y-auto p-8 prose prose-neutral dark:prose-invert prose-sm sm:prose-base max-w-none transition-colors ${getFontClass()}`}
@@ -114,8 +118,6 @@ export const MarkdownPreview = memo(
     },
   ),
   (prevProps, nextProps) => {
-    // Custom comparison to avoid re-renders if content hasn't changed
-    // This is crucial for performance when typing in the editor (Split View)
     return (
       prevProps.content === nextProps.content &&
       prevProps.fontFamily === nextProps.fontFamily
